@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prisma Market | Tienda Oficial de Blox Fruits & Robux</title>
+  <style>
+    :root {
+      --bg-dark: #090b14;
+      --bg-card: #121626;
+      --bg-card-hover: #181e34;
+      --primary: #7c3aed;
+      --primary-glow: rgba(124, 58, 237, 0.45);
+      --secondary: #06b6d4;
+      --robux-gold: #f59e0b;
+      --robux-glow: rgba(245, 158, 11, 0.35);
+      --discord: #5865F2;
+      --discord-hover: #4752C4;
+      --accent: #ec4899;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(124, 58, 237, 0.16), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(6, 182, 212, 0.14), transparent 35%),
+        radial-gradient(circle at 50% 85%, rgba(88, 101, 242, 0.14), transparent 40%);
+      min-height: 100vh;
+    }
+
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(9, 11, 20, 0.88); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border); padding: 0.9rem 5%;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+    .brand-logo {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+      display: grid; place-items: center; font-weight: 900; font-size: 1.3rem; color: #fff;
+      box-shadow: 0 0 20px var(--primary-glow);
+    }
+    .brand-text h1 {
+      font-size: 1.35rem; font-weight: 800;
+      background: linear-gradient(90deg, #fff, #c4b5fd, #67e8f9);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .brand-text span { font-size: 0.72rem; color: var(--text-muted); display: block; margin-top: -2px; }
+    .nav-controls { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+
+    .discord-nav-btn {
+      background: var(--discord); color: #fff; text-decoration: none;
+      padding: 0.58rem 0.95rem; border-radius: 10px; font-weight: 700; font-size: 0.82rem;
+    }
+    .currency-group { display: flex; background: var(--bg-card); padding: 4px; border-radius: 10px; border: 1px solid var(--border); }
+    .currency-btn {
+      background: transparent; border: none; color: var(--text-muted);
+      padding: 6px 10px; border-radius: 7px; cursor: pointer; font-weight: 700; font-size: 0.8rem;
+    }
+    .currency-btn.active { background: linear-gradient(135deg, var(--primary), #6d28d9); color: #fff; }
+    .cart-trigger {
+      background: linear-gradient(135deg, var(--secondary), #0284c7); border: none; color: #fff;
+      padding: 0.6rem 1rem; border-radius: 10px; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .cart-badge { background: #090b14; color: #38bdf8; padding: 2px 7px; border-radius: 999px; font-size: 0.75rem; font-weight: 800; }
+
+    .hero { padding: 2.3rem 5% 1.6rem; text-align: center; max-width: 950px; margin: 0 auto; }
+    .hero-badge {
+      display: inline-block; background: rgba(88, 101, 242, 0.18); border: 1px solid rgba(88, 101, 242, 0.45);
+      color: #a5b4fc; padding: 5px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; margin-bottom: 1rem;
+    }
+    .hero h2 { font-size: clamp(1.8rem, 4vw, 2.75rem); font-weight: 900; line-height: 1.15; margin-bottom: 0.8rem; }
+    .hero h2 span { background: linear-gradient(90deg, #a855f7, #06b6d4, #f59e0b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { color: var(--text-muted); font-size: 1rem; max-width: 680px; margin: 0 auto 1.3rem; }
+    .trust-pills { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.75rem; }
+    .trust-pill { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); padding: 6px 14px; border-radius: 999px; font-size: 0.8rem; color: #cbd5e1; }
+
+    .controls-section { padding: 0 5% 1.5rem; max-width: 1400px; margin: 0 auto; }
+    .search-sort-row { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
+    .search-box { flex: 1; min-width: 260px; position: relative; }
+    .search-box input {
+      width: 100%; background: var(--bg-card); border: 1px solid var(--border); color: #fff;
+      padding: 0.8rem 1rem 0.8rem 2.6rem; border-radius: 12px; font-size: 0.95rem; outline: none;
+    }
+    .search-box span { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+    .sort-select { background: var(--bg-card); border: 1px solid var(--border); color: #fff; padding: 0.8rem 1rem; border-radius: 12px; font-size: 0.9rem; cursor: pointer; }
+
+    .category-tabs { display: flex; gap: 0.6rem; overflow-x: auto; padding-bottom: 6px; }
+    .tab-btn {
+      background: var(--bg-card); border: 1px solid var(--border); color: var(--text-muted);
+      padding: 0.65rem 1.15rem; border-radius: 10px; font-weight: 700; font-size: 0.88rem; cursor: pointer; white-space: nowrap;
+    }
+    .tab-btn.active { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; border-color: transparent; }
+    .tab-btn.robux-tab.active { background: linear-gradient(135deg, #d97706, #f59e0b); }
+
+    .robux-calc-panel {
+      background: linear-gradient(145deg, #161b2e, #111524); border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 16px; padding: 1.4rem; margin-bottom: 1.5rem;
+    }
+    .calc-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    .calc-header h3 { font-size: 1.15rem; color: #fbbf24; }
+    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; align-items: end; }
+    .calc-field label { display: block; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 5px; font-weight: 600; }
+    .calc-field select, .calc-field input {
+      width: 100%; background: #090b14; border: 1px solid var(--border); color: #fff;
+      padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.95rem; font-weight: 700; outline: none;
+    }
+    .calc-result-box { background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); padding: 0.65rem 1rem; border-radius: 10px; }
+    .calc-result-main { font-size: 1.25rem; font-weight: 900; color: #fbbf24; display: block; }
+    .calc-result-sub { font-size: 0.72rem; color: #cbd5e1; }
+    .calc-add-btn { background: linear-gradient(135deg, #d97706, #f59e0b); color: #090b14; border: none; padding: 0.78rem 1rem; border-radius: 10px; font-weight: 800; cursor: pointer; }
+    .calc-warning { color: #f87171; font-size: 0.78rem; margin-top: 0.6rem; font-weight: 600; display: none; }
+
+    .catalog-container { padding: 0 5% 4rem; max-width: 1400px; margin: 0 auto; }
+    .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 1.15rem; }
+
+    .product-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 1.1rem;
+      display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.22s, border-color 0.22s;
+    }
+    .product-card:hover { transform: translateY(-5px); background: var(--bg-card-hover); border-color: rgba(124, 58, 237, 0.5); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
+
+    .cat-tag { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; background: rgba(255, 255, 255, 0.06); color: #94a3b8; }
+    .cat-tag.pases { color: #fbbf24; background: rgba(251, 191, 36, 0.12); }
+    .cat-tag.fisicas { color: #34d399; background: rgba(52, 211, 153, 0.12); }
+    .cat-tag.permanentes { color: #38bdf8; background: rgba(56, 189, 248, 0.12); }
+    .cat-tag.skins { color: #f472b6; background: rgba(244, 114, 182, 0.12); }
+    .cat-tag.robux { color: #fbbf24; background: rgba(245, 158, 11, 0.18); }
+
+    .item-media {
+      width: 84px; height: 84px; margin: 0.2rem auto 0.75rem; border-radius: 18px;
+      display: grid; place-items: center; overflow: hidden;
+      background: radial-gradient(circle at top left, rgba(255,255,255,0.14), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.12); position: relative;
+    }
+    .perm-badge {
+      position: absolute; bottom: 4px; right: 4px; background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #090b14; font-size: 0.6rem; font-weight: 900; padding: 2px 5px; border-radius: 5px;
+    }
+
+    .item-title { text-align: center; font-size: 1rem; font-weight: 800; color: #fff; margin-bottom: 0.2rem; }
+    .item-sub { text-align: center; font-size: 0.74rem; color: var(--text-muted); margin-bottom: 0.75rem; }
+    .main-price { text-align: center; font-size: 1.4rem; font-weight: 900; color: #38bdf8; margin-bottom: 0.6rem; }
+    .robux-card .main-price { color: #fbbf24; }
+
+    .all-prices {
+      background: rgba(0, 0, 0, 0.3); border-radius: 10px; padding: 0.55rem;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; font-size: 0.74rem; margin-bottom: 0.85rem;
+    }
+    .price-row { display: flex; justify-content: space-between; color: #cbd5e1; }
+    .price-row.highlight { color: #fff; font-weight: 700; }
+
+    .add-btn {
+      width: 100%; background: linear-gradient(135deg, var(--primary), #5b21b6); border: none; color: #fff;
+      padding: 0.68rem; border-radius: 10px; font-weight: 700; font-size: 0.85rem; cursor: pointer;
+    }
+    .robux-card .add-btn { background: linear-gradient(135deg, #d97706, #b45309); }
+
+    .cart-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(4px); z-index: 200; display: none; justify-content: flex-end; }
+    .cart-overlay.open { display: flex; }
+    .cart-drawer { width: 100%; max-width: 430px; background: #0e1220; border-left: 1px solid var(--border); height: 100%; display: flex; flex-direction: column; padding: 1.5rem; }
+    .cart-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+    .close-cart { background: rgba(255,255,255,0.08); border: none; color: #fff; width: 34px; height: 34px; border-radius: 8px; cursor: pointer; font-size: 1.1rem; }
+    .cart-items { flex: 1; overflow-y: auto; padding: 1rem 0; display: flex; flex-direction: column; gap: 0.75rem; }
+    .cart-item { background: var(--bg-card); border: 1px solid var(--border); padding: 0.75rem; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
+    .cart-item-info h4 { font-size: 0.9rem; margin-bottom: 2px; }
+    .cart-item-info span { font-size: 0.78rem; color: var(--secondary); font-weight: 700; }
+    .qty-controls { display: flex; align-items: center; gap: 6px; }
+    .qty-btn { background: rgba(255,255,255,0.1); border: none; color: #fff; width: 26px; height: 26px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    .cart-footer { border-top: 1px solid var(--border); padding-top: 1rem; }
+    .roblox-user-input { width: 100%; background: var(--bg-card); border: 1px solid var(--border); color: #fff; padding: 0.75rem; border-radius: 10px; margin-bottom: 0.85rem; font-size: 0.9rem; outline: none; }
+    .total-box { background: rgba(88, 101, 242, 0.12); border: 1px solid rgba(88, 101, 242, 0.35); padding: 0.85rem; border-radius: 12px; margin-bottom: 0.75rem; }
+    .total-main { display: flex; justify-content: space-between; font-size: 1.15rem; font-weight: 900; margin-bottom: 4px; }
+    .total-equivalents { font-size: 0.75rem; color: var(--text-muted); }
+    .discord-hint { font-size: 0.76rem; color: #a5b4fc; margin-bottom: 0.75rem; text-align: center; line-height: 1.35; }
+    .checkout-actions { display: grid; grid-template-columns: 1fr 1.4fr; gap: 0.6rem; }
+    .btn-copy, .btn-discord { border: none; padding: 0.8rem; border-radius: 10px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+    .btn-copy { background: rgba(255,255,255,0.1); color: #fff; }
+    .btn-discord { background: var(--discord); color: #fff; }
+    footer { text-align: center; padding: 2rem 5%; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.82rem; }
+    footer a { color: #818cf8; text-decoration: none; font-weight: 700; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="brand">
+      <div class="brand-logo">P</div>
+      <div class="brand-text">
+        <h1>PRISMA MARKET</h1>
+        <span>Blox Fruits & Robux Store</span>
+      </div>
+    </a>
+    <div class="nav-controls">
+      <a href="https://discord.gg/hDjecNSy" target="_blank" rel="noopener noreferrer" class="discord-nav-btn">👾 Unirse al Discord</a>
+      <div class="currency-group" id="currencySelector">
+        <button class="currency-btn active" data-curr="MXN">🇲🇽 MXN</button>
+        <button class="currency-btn" data-curr="COL">🇨🇴 COL</button>
+        <button class="currency-btn" data-curr="ARG">🇦🇷 ARG</button>
+        <button class="currency-btn" data-curr="PEN">🇵🇪 PEN</button>
+      </div>
+      <button class="cart-trigger" id="openCartBtn">🛒 Pedido <span class="cart-badge" id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-badge">👾 Compras y Entregas 100% vía Discord Oficial</div>
+    <h2>Todo en <span>Blox Fruits</span> y <span>Robux</span> al Mejor Precio</h2>
+    <p>Selecciona tus productos en tu moneda local (MXN, COL, ARG o PEN), genera tu ticket y abre un ticket de compra en nuestro servidor oficial de Discord.</p>
+    <div class="trust-pills">
+      <div class="trust-pill">💎 Robux: Gamepass, Grupo y Plus</div>
+      <div class="trust-pill">🍏 Frutas Físicas y Permanentes</div>
+      <div class="trust-pill">🎨 Skins Exclusivas</div>
+      <div class="trust-pill">👾 Atención Directa en Discord</div>
+    </div>
+  </section>
+
+  <section class="controls-section">
+    <div class="search-sort-row">
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" id="searchInput" placeholder="Buscar Robux, Kitsune, Dragon, Dark Blade, Skins..." />
+      </div>
+      <select class="sort-select" id="sortSelect">
+        <option value="default">Orden: Destacados</option>
+        <option value="price-desc">Precio: Mayor a Menor</option>
+        <option value="price-asc">Precio: Menor a Mayor</option>
+        <option value="name-asc">Nombre: A - Z</option>
+      </select>
+    </div>
+    <div class="category-tabs" id="categoryTabs">
+      <button class="tab-btn active" data-cat="all">Todos (93)</button>
+      <button class="tab-btn robux-tab" data-cat="robux">💎 Robux (9)</button>
+      <button class="tab-btn" data-cat="pases">🎟 Pases de Juegos (14)</button>
+      <button class="tab-btn" data-cat="fisicas">🍏 Frutas Físicas (14)</button>
+      <button class="tab-btn" data-cat="permanentes">♾ Frutas Permanentes (28)</button>
+      <button class="tab-btn" data-cat="skins">🎨 Skins de Frutas (28)</button>
+    </div>
+  </section>
+
+  <main class="catalog-container">
+    <div class="robux-calc-panel" id="robuxCalcPanel">
+      <div class="calc-header">
+        <h3>💎 Calculadora Personalizada de Robux</h3>
+        <span style="font-size: 0.78rem; color: var(--text-muted);" id="calcRuleNote">Gamepass: Sin compra mínima</span>
+      </div>
+      <div class="calc-grid">
+        <div class="calc-field">
+          <label for="calcMethod">Modalidad de Entrega</label>
+          <select id="calcMethod">
+            <option value="gamepass">Gamepass (Sin compra mínima)</option>
+            <option value="grupo">Grupo (Compra mínima 250)</option>
+            <option value="plus">Plus (Compra máxima 500)</option>
+          </select>
+        </div>
+        <div class="calc-field">
+          <label for="calcAmount">Cantidad de Robux</label>
+          <input type="number" id="calcAmount" value="1000" min="1" step="5" />
+        </div>
+        <div class="calc-result-box">
+          <span class="calc-result-main" id="calcMainPrice">$150 MXN</span>
+          <span class="calc-result-sub" id="calcAllPrices">🇲🇽 $150 | 🇨🇴 34K | 🇦🇷 13.2K | 🇵🇪 31 PEN</span>
+        </div>
+        <button class="calc-add-btn" id="calcAddBtn">+ Añadir Robux al Pedido</button>
+      </div>
+      <div class="calc-warning" id="calcWarning"></div>
+    </div>
+
+    <div class="section-header">
+      <h3 id="currentCategoryTitle">Catálogo Completo</h3>
+      <span class="item-count" id="visibleCount">Mostrando 93 artículos</span>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+  </main>
+
+  <div class="cart-overlay" id="cartOverlay">
+    <div class="cart-drawer">
+      <div class="cart-header">
+        <h3>🛒 Tu Pedido en Prisma Market</h3>
+        <button class="close-cart" id="closeCartBtn">✕</button>
+      </div>
+      <div class="cart-items" id="cartItemsContainer"></div>
+      <div class="cart-footer">
+        <input type="text" id="robloxUsername" class="roblox-user-input" placeholder="Tu usuario de Roblox (ej. ProPlayer123)" />
+        <div class="total-box">
+          <div class="total-main"><span>Total a pagar:</span><span id="cartTotalMain">$0 MXN</span></div>
+          <div class="total-equivalents" id="cartTotalEq">Equivalencias: 0K COL • 0K ARG • 0 PEN</div>
+        </div>
+        <p class="discord-hint">Todos los pagos y entregas se realizan dentro de nuestro servidor de Discord. Al pulsar el botón se copiará tu ticket y se abrirá Discord.</p>
+        <div class="checkout-actions">
+          <button class="btn-copy" id="copyOrderBtn">📋 Copiar Ticket</button>
+          <button class="btn-discord" id="discordOrderBtn">👾 Comprar en Discord</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p><strong>PRISMA MARKET</strong> — Pagos y entregas directamente en nuestro <a href="https://discord.gg" target="_blank" rel="noopener noreferrer">Servidor Oficial de Discord</a>. Tienda independiente no afiliada con Roblox Corporation ni Gamer Robot Inc.</p>
+  </footer>
+  <script>
+    const DISCORD_INVITE_URL = "https://discord.gg";
+
+    const PRODUCTS = [
+      // --- 0. ROBUX (9) ---
+      { id: "rbx-gp-1000", name: "1000 Robux (Gamepass)", sub: "Sin compra mínima", cat: "robux", badge: "RBX", color: "#f59e0b", prices: { MXN: 150, COL: 34, ARG: 13.2, PEN: 31 } },
+      { id: "rbx-gp-500",  name: "500 Robux (Gamepass)",  sub: "Sin compra mínima", cat: "robux", badge: "RBX", color: "#f59e0b", prices: { MXN: 80,  COL: 18, ARG: 7,    PEN: 17 } },
+      { id: "rbx-gp-250",  name: "250 Robux (Gamepass)",  sub: "Sin compra mínima", cat: "robux", badge: "RBX", color: "#f59e0b", prices: { MXN: 40,  COL: 9,  ARG: 3.5,  PEN: 9  } },
+      { id: "rbx-gr-1000", name: "1000 Robux (Grupo)",    sub: "Compra mínima 250", cat: "robux", badge: "GRP", color: "#38bdf8", prices: { MXN: 145, COL: 33, ARG: 12.8, PEN: 30 } },
+      { id: "rbx-gr-500",  name: "500 Robux (Grupo)",     sub: "Compra mínima 250", cat: "robux", badge: "GRP", color: "#38bdf8", prices: { MXN: 75,  COL: 17, ARG: 6.6,  PEN: 16 } },
+      { id: "rbx-gr-250",  name: "250 Robux (Grupo)",     sub: "Compra mínima 250", cat: "robux", badge: "GRP", color: "#38bdf8", prices: { MXN: 38,  COL: 9,  ARG: 3.3,  PEN: 8  } },
+      { id: "rbx-pl-500",  name: "500 Robux (Plus)",      sub: "Compra máxima 500", cat: "robux", badge: "PLS", color: "#a855f7", prices: { MXN: 80,  COL: 18, ARG: 7,    PEN: 17 } },
+      { id: "rbx-pl-250",  name: "250 Robux (Plus)",      sub: "Compra máxima 500", cat: "robux", badge: "PLS", color: "#a855f7", prices: { MXN: 40,  COL: 9,  ARG: 3.5,  PEN: 9  } },
+      { id: "rbx-pl-125",  name: "125 Robux (Plus)",      sub: "Compra máxima 500", cat: "robux", badge: "PLS", color: "#a855f7", prices: { MXN: 20,  COL: 5,  ARG: 1.7,  PEN: 5  } },
+
+      // --- 1. PASES DE JUEGOS (14) ---
+      { id: "gp-1",  name: "Fruit Notifier",         sub: "Gamepass Blox Fruits",   cat: "pases", badge: "PASS",  color: "#22c55e", prices: { MXN: 325, COL: 73, ARG: 26,   PEN: 66 } },
+      { id: "gp-2",  name: "Dark Blade",             sub: "Espada Mítica",          cat: "pases", badge: "SWORD", color: "#10b981", prices: { MXN: 145, COL: 33, ARG: 11.6, PEN: 30 } },
+      { id: "gp-3",  name: "2x Mastery",             sub: "Doble Maestría",         cat: "pases", badge: "2X",    color: "#f97316", prices: { MXN: 55,  COL: 13, ARG: 4.4,  PEN: 12 } },
+      { id: "gp-4",  name: "2x Money",               sub: "Doble Dinero",           cat: "pases", badge: "2X",    color: "#eab308", prices: { MXN: 55,  COL: 13, ARG: 4.4,  PEN: 12 } },
+      { id: "gp-5",  name: "+1 Fruit Storage",       sub: "Espacio Extra",          cat: "pases", badge: "+1",    color: "#f59e0b", prices: { MXN: 50,  COL: 12, ARG: 4,    PEN: 11 } },
+      { id: "gp-6",  name: "Fast Boats",             sub: "Barcos Rápidos",         cat: "pases", badge: "BOAT",  color: "#ef4444", prices: { MXN: 45,  COL: 10, ARG: 3.6,  PEN: 10 } },
+      { id: "gp-7",  name: "2x Boss Drops",          sub: "Doble Drop de Jefes",    cat: "pases", badge: "2X",    color: "#6366f1", prices: { MXN: 45,  COL: 10, ARG: 3.6,  PEN: 10 } },
+      { id: "gp-8",  name: "Legendary Scrolls",      sub: "Pergaminos Legendarios", cat: "pases", badge: "LEG",   color: "#dc2626", prices: { MXN: 100, COL: 23, ARG: 8,    PEN: 21 } },
+      { id: "gp-9",  name: "Mythical Scrolls",       sub: "Pergaminos Míticos",     cat: "pases", badge: "MYT",   color: "#9333ea", prices: { MXN: 180, COL: 40, ARG: 14.4, PEN: 21 } },
+      { id: "gp-10", name: "Pase Nivel 1 (Verde)",   sub: "Pase Especial",          cat: "pases", badge: "T1",    color: "#22c55e", prices: { MXN: 5,   COL: 1,  ARG: 1,    PEN: 1  } },
+      { id: "gp-11", name: "Pase Nivel 2 (Lima)",    sub: "Pase Especial",          cat: "pases", badge: "T2",    color: "#84cc16", prices: { MXN: 15,  COL: 4,  ARG: 1.2,  PEN: 4  } },
+      { id: "gp-12", name: "Pase Nivel 3 (Naranja)", sub: "Pase Especial",          cat: "pases", badge: "T3",    color: "#f97316", prices: { MXN: 55,  COL: 13, ARG: 4.4,  PEN: 12 } },
+      { id: "gp-13", name: "Pase Nivel 4 (Rojo)",    sub: "Pase Especial",          cat: "pases", badge: "T4",    color: "#ef4444", prices: { MXN: 105, COL: 23, ARG: 8.4,  PEN: 22 } },
+      { id: "gp-14", name: "Pase Nivel 5 (Magenta)", sub: "Pase Especial",          cat: "pases", badge: "T5",    color: "#ec4899", prices: { MXN: 180, COL: 40, ARG: 14.4, PEN: 27 } },
+
+      // --- 2. FRUTAS FÍSICAS (14) ---
+      { id: "ff-1",  name: "Dragon (West)",      sub: "Fruta Física", cat: "fisicas", badge: "WEST",  color: "#10b981", prices: { MXN: 325, COL: 65, ARG: 30, PEN: 66 } },
+      { id: "ff-2",  name: "Dragon (East)",      sub: "Fruta Física", cat: "fisicas", badge: "EAST",  color: "#f59e0b", prices: { MXN: 300, COL: 60, ARG: 28, PEN: 61 } },
+      { id: "ff-3",  name: "Magnet",             sub: "Fruta Física", cat: "fisicas", badge: "MECH",  color: "#94a3b8", prices: { MXN: 70,  COL: 14, ARG: 7,  PEN: 15 } },
+      { id: "ff-4",  name: "Kitsune",            sub: "Fruta Física", cat: "fisicas", badge: "FOX",   color: "#3b82f6", prices: { MXN: 70,  COL: 14, ARG: 7,  PEN: 15 } },
+      { id: "ff-5",  name: "Venom",              sub: "Fruta Física", cat: "fisicas", badge: "TOX",   color: "#be123c", prices: { MXN: 40,  COL: 8,  ARG: 4,  PEN: 9  } },
+      { id: "ff-6",  name: "Control",            sub: "Fruta Física", cat: "fisicas", badge: "CTRL",  color: "#0284c7", prices: { MXN: 35,  COL: 7,  ARG: 4,  PEN: 8  } },
+      { id: "ff-7",  name: "Tiger (Leopard)",    sub: "Fruta Física", cat: "fisicas", badge: "TIGER", color: "#f97316", prices: { MXN: 35,  COL: 7,  ARG: 4,  PEN: 8  } },
+      { id: "ff-8",  name: "Yeti",               sub: "Fruta Física", cat: "fisicas", badge: "FROST", color: "#38bdf8", prices: { MXN: 30,  COL: 6,  ARG: 3,  PEN: 7  } },
+      { id: "ff-9",  name: "Gas",                sub: "Fruta Física", cat: "fisicas", badge: "GAS",   color: "#a855f7", prices: { MXN: 30,  COL: 6,  ARG: 3,  PEN: 7  } },
+      { id: "ff-10", name: "Dough",              sub: "Fruta Física", cat: "fisicas", badge: "MOCHI", color: "#f472b6", prices: { MXN: 15,  COL: 3,  ARG: 2,  PEN: 4  } },
+      { id: "ff-11", name: "Lightning (Rumble)", sub: "Fruta Física", cat: "fisicas", badge: "VOLT",  color: "#06b6d4", prices: { MXN: 15,  COL: 3,  ARG: 2,  PEN: 4  } },
+      { id: "ff-12", name: "T-Rex",              sub: "Fruta Física", cat: "fisicas", badge: "REX",   color: "#78716c", prices: { MXN: 15,  COL: 3,  ARG: 2,  PEN: 4  } },
+      { id: "ff-13", name: "Portal",             sub: "Fruta Física", cat: "fisicas", badge: "WARP",  color: "#2563eb", prices: { MXN: 10,  COL: 2,  ARG: 1,  PEN: 3  } },
+      { id: "ff-14", name: "Buddha",             sub: "Fruta Física", cat: "fisicas", badge: "AURA",  color: "#eab308", prices: { MXN: 10,  COL: 2,  ARG: 1,  PEN: 3  } },
+
+      // --- 3. FRUTAS PERMANENTES (28) ---
+      { id: "fp-15", name: "Dragon Perm",    sub: "Fruta Permanente", cat: "permanentes", badge: "PERM", color: "#10b981", prices: { MXN: 600, COL: 120, ARG: 54.6, PEN: 121 } },
+      { id: "fp-16", name: "Kitsune Perm",   sub: "Fruta Permanente", cat: "permanentes", badge: "PERM", color: "#3b82f6", prices: { MXN: 480, COL: 96,  ARG: 43.6, PEN: 97  } },
+      { id: "fp-17", name: "Control Perm",   sub: "Fruta Permanente", cat: "permanentes", badge: "PERM", color: "#0284c7", prices: { MXN: 480, COL: 96,  ARG: 43.6, PEN: 97  } },
+      { id: "fp-18", name: "Magnet Perm",    sub: "Fruta Permanente", cat: "permanentes", badge: "PERM", color: "#94a3b8", prices: { MXN: 420, COL: 84,  ARG: 38,   PEN: 85  } },
+      { id: "fp-19", name: "Yeti Perm",      sub: "Fruta Permanente", cat: "permanentes", badge: "PERM", color: "#38bdf8", prices: { MXN: 360, COL: 72,  ARG: 32.7, PEN: 73  } },
+      { id: "fp-20", name: "Tiger Perm",     sub: "Fruta Permanente", cat: "permanentes", badge: "PERM", color: "#f97316", prices: { MXN: 360, COL: 72,  ARG: 32.7, PEN: 73  } },
+      { id: "fp-21", name: "Spirit Perm",    sub: "Fruta Permanente", cat: "permanentes", badge: "PERM", color: "#a855f7", prices: { MXN: 306, COL: 61,  ARG: 27.8, PEN: 62  } },
+      { id: "fp-22", name: "Gas Perm",       sub: "Fruta Permanente", cat: "permanentes", badge: "PERM", color: "#7c3aed", prices: { MXN: 300, COL: 60,  ARG: 27.3, PEN: 61  } },
+      { id: "fp-23", name: "Venom Perm",     sub: "Fruta Permanente", cat: "permanentes", badge: "PERM", color: "#be123c", prices: { MXN: 295, COL: 59,  ARG: 26.8, PEN: 60  } },
+      { id: "fp-24", name: "Shadow Perm",    sub: "Fruta Permanente", cat: "permanentes", badge: "PERM", color: "#1e1b4b", prices: { MXN: 291, COL: 58,  ARG: 26.4, PEN: 59  } },
+      { id: "fp-25", name: "Dough Perm",     sub: "Fruta Permanente", cat: "permanentes", badge: "PERM", color: "#f472b6", prices: { MXN: 288, COL: 58,  ARG: 26.2, PEN: 58  } },
+      { id: "fp-26", name: "T-Rex Perm",     sub: "Fruta Permanente", cat: "permanentes", badge: "PERM", color: "#78716c", prices: { MXN: 282, COL: 56,  ARG: 25.6, PEN: 57  } },
+      { id: "fp-27", name: "Mammoth Perm",   sub: "Fruta Permanente", cat: "permanentes", badge: "PERM", color: "#92400e", prices: { MXN: 282, COL: 56,  ARG: 25.6, PEN: 57  } },
+      { id: "fp-28", name: "Gravity Perm",   sub: "Fruta Permanente", cat: "permanentes", badge: "PERM", color: "#9333ea", prices: { MXN: 276, COL: 55,  ARG: 25.1, PEN: 56  } },
+      { id: "fp-1",  name: "Blizzard Perm",  sub: "Fruta Permanente", cat: "permanentes", badge: "PERM", color: "#7dd3fc", prices: { MXN: 270, COL: 54,  ARG: 24.5, PEN: 55  } },
+      { id: "fp-2",  name: "Pain Perm",      sub: "Fruta Permanente", cat: "permanentes", badge: "PERM", color: "#ef4444", prices: { MXN: 264, COL: 53,  ARG: 24,   PEN: 54  } },
+      { id: "fp-3",  name: "Lightning Perm", sub: "Fruta Permanente", cat: "permanentes", badge: "PERM", color: "#38bdf8", prices: { MXN: 252, COL: 50,  ARG: 22.9, PEN: 51  } },
+      { id: "fp-4",  name: "Portal Perm",    sub: "Fruta Permanente", cat: "permanentes", badge: "PERM", color: "#6366f1", prices: { MXN: 240, COL: 48,  ARG: 21.8, PEN: 59  } },
+      { id: "fp-5",  name: "Phoenix Perm",   sub: "Fruta Permanente", cat: "permanentes", badge: "PERM", color: "#22d3ee", prices: { MXN: 240, COL: 48,  ARG: 21.8, PEN: 59  } },
+      { id: "fp-6",  name: "Sound Perm",     sub: "Fruta Permanente", cat: "permanentes", badge: "PERM", color: "#fb923c", prices: { MXN: 228, COL: 46,  ARG: 20.7, PEN: 46  } },
+      { id: "fp-7",  name: "Spider Perm",    sub: "Fruta Permanente", cat: "permanentes", badge: "PERM", color: "#cbd5e1", prices: { MXN: 216, COL: 43,  ARG: 19.6, PEN: 44  } },
+      { id: "fp-8",  name: "Creation Perm",  sub: "Fruta Permanente", cat: "permanentes", badge: "PERM", color: "#34d399", prices: { MXN: 210, COL: 42,  ARG: 19.1, PEN: 43  } },
+      { id: "fp-9",  name: "Love Perm",      sub: "Fruta Permanente", cat: "permanentes", badge: "PERM", color: "#f472b6", prices: { MXN: 204, COL: 41,  ARG: 18.5, PEN: 42  } },
+      { id: "fp-10", name: "Buddha Perm",    sub: "Fruta Permanente", cat: "permanentes", badge: "PERM", color: "#facc15", prices: { MXN: 198, COL: 40,  ARG: 18,   PEN: 42  } },
+      { id: "fp-11", name: "Quake Perm",     sub: "Fruta Permanente", cat: "permanentes", badge: "PERM", color: "#60a5fa", prices: { MXN: 180, COL: 36,  ARG: 16.3, PEN: 37  } },
+      { id: "fp-12", name: "Magma Perm",     sub: "Fruta Permanente", cat: "permanentes", badge: "PERM", color: "#ea580c", prices: { MXN: 156, COL: 31,  ARG: 14.1, PEN: 31  } },
+      { id: "fp-13", name: "Ghost Perm",     sub: "Fruta Permanente", cat: "permanentes", badge: "PERM", color: "#2dd4bf", prices: { MXN: 153, COL: 31,  ARG: 13.9, PEN: 31  } },
+      { id: "fp-14", name: "Rubber Perm",    sub: "Fruta Permanente", cat: "permanentes", badge: "PERM", color: "#fb7185", prices: { MXN: 144, COL: 29,  ARG: 13.1, PEN: 29  } },
+
+      // --- 4. SKINS DE FRUTAS (28) ---
+      { id: "sk-1",  name: "Galaxy Empyrean (Kitsune)",  sub: "Skin Chromatic", cat: "skins", badge: "SKIN", color: "#7e22ce", prices: { MXN: 900, COL: 180, ARG: 82, PEN: 181 } },
+      { id: "sk-2",  name: "Crimson Empyrean (Kitsune)", sub: "Skin Chromatic", cat: "skins", badge: "SKIN", color: "#dc2626", prices: { MXN: 710, COL: 142, ARG: 65, PEN: 143 } },
+      { id: "sk-3",  name: "Eclipse / Ember Dragon",     sub: "Skin Chromatic", cat: "skins", badge: "SKIN", color: "#64748b", prices: { MXN: 690, COL: 138, ARG: 63, PEN: 139 } },
+      { id: "sk-4",  name: "Purple Lightning (Rumble)",  sub: "Skin Chromatic", cat: "skins", badge: "SKIN", color: "#a855f7", prices: { MXN: 680, COL: 136, ARG: 62, PEN: 137 } },
+      { id: "sk-5",  name: "Super Spirit Pain",          sub: "Skin Chromatic", cat: "skins", badge: "SKIN", color: "#facc15", prices: { MXN: 300, COL: 60,  ARG: 28, PEN: 61  } },
+      { id: "sk-6",  name: "Divine Portal",              sub: "Skin Chromatic", cat: "skins", badge: "SKIN", color: "#eab308", prices: { MXN: 290, COL: 58,  ARG: 27, PEN: 59  } },
+      { id: "sk-7",  name: "Arcsteel Magnet",            sub: "Skin Chromatic", cat: "skins", badge: "SKIN", color: "#ef4444", prices: { MXN: 270, COL: 54,  ARG: 25, PEN: 55  } },
+      { id: "sk-8",  name: "Red Lightning (Rumble)",     sub: "Skin Chromatic", cat: "skins", badge: "SKIN", color: "#dc2626", prices: { MXN: 260, COL: 52,  ARG: 24, PEN: 53  } },
+      { id: "sk-9",  name: "Lime Blade",                 sub: "Skin Chromatic", cat: "skins", badge: "SKIN", color: "#10b981", prices: { MXN: 240, COL: 48,  ARG: 22, PEN: 49  } },
+      { id: "sk-10", name: "Runic Fiend (Yeti)",         sub: "Skin Chromatic", cat: "skins", badge: "SKIN", color: "#818cf8", prices: { MXN: 240, COL: 48,  ARG: 22, PEN: 49  } },
+      { id: "sk-11", name: "Werewolf (Tiger)",           sub: "Skin Chromatic", cat: "skins", badge: "SKIN", color: "#f97316", prices: { MXN: 140, COL: 28,  ARG: 13, PEN: 29  } },
+      { id: "sk-12", name: "Red Fiend (Yeti)",           sub: "Skin Chromatic", cat: "skins", badge: "SKIN", color: "#b91c1c", prices: { MXN: 140, COL: 28,  ARG: 13, PEN: 29  } },
+      { id: "sk-13", name: "Celestial Pain",             sub: "Skin Chromatic", cat: "skins", badge: "SKIN", color: "#c084fc", prices: { MXN: 140, COL: 28,  ARG: 13, PEN: 29  } },
+      { id: "sk-14", name: "Sadness Pain",               sub: "Skin Chromatic", cat: "skins", badge: "SKIN", color: "#2563eb", prices: { MXN: 120, COL: 24,  ARG: 11, PEN: 25  } },
+      { id: "sk-15", name: "Torment Pain",               sub: "Skin Chromatic", cat: "skins", badge: "SKIN", color: "#f97316", prices: { MXN: 100, COL: 20,  ARG: 10, PEN: 21  } },
+      { id: "sk-16", name: "Nuclear Bomb",               sub: "Skin Chromatic", cat: "skins", badge: "SKIN", color: "#65a30d", prices: { MXN: 75,  COL: 15,  ARG: 7,  PEN: 16  } },
+      { id: "sk-17", name: "Thermite Bomb",              sub: "Skin Chromatic", cat: "skins", badge: "SKIN", color: "#ea580c", prices: { MXN: 240, COL: 48,  ARG: 22, PEN: 49  } },
+      { id: "sk-18", name: "Azura Bomb",                 sub: "Skin Chromatic", cat: "skins", badge: "SKIN", color: "#1d4ed8", prices: { MXN: 240, COL: 48,  ARG: 22, PEN: 49  } },
+      { id: "sk-19", name: "Starlight Gravity",          sub: "Skin Chromatic", cat: "skins", badge: "SKIN", color: "#eab308", prices: { MXN: 140, COL: 28,  ARG: 13, PEN: 29  } },
+      { id: "sk-20", name: "Scarlet Ghost",              sub: "Skin Chromatic", cat: "skins", badge: "SKIN", color: "#f97316", prices: { MXN: 140, COL: 28,  ARG: 13, PEN: 29  } },
+      { id: "sk-21", name: "Parrot Eagle",               sub: "Skin Chromatic", cat: "skins", badge: "SKIN", color: "#10b981", prices: { MXN: 240, COL: 48,  ARG: 22, PEN: 49  } },
+      { id: "sk-22", name: "Requiem Eagle",              sub: "Skin Chromatic", cat: "skins", badge: "SKIN", color: "#ec4899", prices: { MXN: 240, COL: 48,  ARG: 22, PEN: 49  } },
+      { id: "sk-23", name: "Ruby Diamond",               sub: "Skin Chromatic", cat: "skins", badge: "SKIN", color: "#dc2626", prices: { MXN: 140, COL: 28,  ARG: 13, PEN: 29  } },
+      { id: "sk-24", name: "Emerald Diamond",            sub: "Skin Chromatic", cat: "skins", badge: "SKIN", color: "#10b981", prices: { MXN: 140, COL: 28,  ARG: 13, PEN: 29  } },
+      { id: "sk-25", name: "Rose Quartz Diamond",        sub: "Skin Chromatic", cat: "skins", badge: "SKIN", color: "#f472b6", prices: { MXN: 50,  COL: 10,  ARG: 5,  PEN: 11  } },
+      { id: "sk-26", name: "Topaz Diamond",              sub: "Skin Chromatic", cat: "skins", badge: "SKIN", color: "#f97316", prices: { MXN: 50,  COL: 10,  ARG: 5,  PEN: 11  } },
+      { id: "sk-27", name: "Green Lightning (Rumble)",   sub: "Skin Chromatic", cat: "skins", badge: "SKIN", color: "#22c55e", prices: { MXN: 50,  COL: 10,  ARG: 5,  PEN: 11  } },
+      { id: "sk-28", name: "Yellow Lightning (Rumble)",  sub: "Skin Chromatic", cat: "skins", badge: "SKIN", color: "#eab308", prices: { MXN: 45,  COL: 9,   ARG: 5,  PEN: 10  } }
+    ];
+
+    const SHEET_MAP = {
+      // 1. Pases de juegos (pases.jpg)
+      "gp-1": ["img/pases.jpg", 0, 0], "gp-2": ["img/pases.jpg", 1, 0], "gp-3": ["img/pases.jpg", 2, 0],
+      "gp-4": ["img/pases.jpg", 3, 0], "gp-5": ["img/pases.jpg", 4, 0], "gp-6": ["img/pases.jpg", 5, 0], "gp-7": ["img/pases.jpg", 6, 0],
+      "gp-8": ["img/pases.jpg", 0, 1], "gp-9": ["img/pases.jpg", 1, 1], "gp-10": ["img/pases.jpg", 2, 1],
+      "gp-11": ["img/pases.jpg", 3, 1], "gp-12": ["img/pases.jpg", 4, 1], "gp-13": ["img/pases.jpg", 5, 1], "gp-14": ["img/pases.jpg", 6, 1],
+
+      // 2. Frutas físicas (frutasFisicas.jpg)
+      "ff-1": ["img/frutasFisicas.jpg", 0, 0], "ff-2": ["img/frutasFisicas.jpg", 1, 0], "ff-3": ["img/frutasFisicas.jpg", 2, 0],
+      "ff-4": ["img/frutasFisicas.jpg", 3, 0], "ff-5": ["img/frutasFisicas.jpg", 4, 0], "ff-6": ["img/frutasFisicas.jpg", 5, 0], "ff-7": ["img/frutasFisicas.jpg", 6, 0],
+      "ff-8": ["img/frutasFisicas.jpg", 0, 1], "ff-9": ["img/frutasFisicas.jpg", 1, 1], "ff-10": ["img/frutasFisicas.jpg", 2, 1],
+      "ff-11": ["img/frutasFisicas.jpg", 3, 1], "ff-12": ["img/frutasFisicas.jpg", 4, 1], "ff-13": ["img/frutasFisicas.jpg", 5, 1], "ff-14": ["img/frutasFisicas.jpg", 6, 1],
+
+      // 3A. Frutas permanentes - Dragon a Gravity (perms.jpg)
+      "fp-15": ["img/perms.jpg", 0, 0], "fp-16": ["img/perms.jpg", 1, 0], "fp-17": ["img/perms.jpg", 2, 0],
+      "fp-18": ["img/perms.jpg", 3, 0], "fp-19": ["img/perms.jpg", 4, 0], "fp-20": ["img/perms.jpg", 5, 0], "fp-21": ["img/perms.jpg", 6, 0],
+      "fp-22": ["img/perms.jpg", 0, 1], "fp-23": ["img/perms.jpg", 1, 1], "fp-24": ["img/perms.jpg", 2, 1],
+      "fp-25": ["img/perms.jpg", 3, 1], "fp-26": ["img/perms.jpg", 4, 1], "fp-27": ["img/perms.jpg", 5, 1], "fp-28": ["img/perms.jpg", 6, 1],
+
+      // 3B. Frutas permanentes - Blizzard a Rubber (frutaspermas.jpg)
+      "fp-1": ["img/frutaspermas.jpg", 0, 0], "fp-2": ["img/frutaspermas.jpg", 1, 0], "fp-3": ["img/frutaspermas.jpg", 2, 0],
+      "fp-4": ["img/frutaspermas.jpg", 3, 0], "fp-5": ["img/frutaspermas.jpg", 4, 0], "fp-6": ["img/frutaspermas.jpg", 5, 0], "fp-7": ["img/frutaspermas.jpg", 6, 0],
+      "fp-8": ["img/frutaspermas.jpg", 0, 1], "fp-9": ["img/frutaspermas.jpg", 1, 1], "fp-10": ["img/frutaspermas.jpg", 2, 1],
+      "fp-11": ["img/frutaspermas.jpg", 3, 1], "fp-12": ["img/frutaspermas.jpg", 4, 1], "fp-13": ["img/frutaspermas.jpg", 5, 1], "fp-14": ["img/frutaspermas.jpg", 6, 1],
+
+      // 4. Skins de frutas (skins.jpg y skins2.jpg)
+      "sk-1": ["img/skins.jpg", 0, 0], "sk-2": ["img/skins.jpg", 1, 0], "sk-3": ["img/skins.jpg", 2, 0],
+      "sk-4": ["img/skins.jpg", 3, 0], "sk-5": ["img/skins.jpg", 4, 0], "sk-6": ["img/skins.jpg", 5, 0], "sk-7": ["img/skins.jpg", 6, 0],
+      "sk-8": ["img/skins.jpg", 0, 1], "sk-9": ["img/skins.jpg", 1, 1], "sk-10": ["img/skins.jpg", 2, 1],
+      "sk-11": ["img/skins.jpg", 3, 1], "sk-12": ["img/skins.jpg", 4, 1], "sk-13": ["img/skins.jpg", 5, 1], "sk-14": ["img/skins.jpg", 6, 1],
+      "sk-15": ["img/skins2.jpg", 0, 0], "sk-16": ["img/skins2.jpg", 1, 0], "sk-17": ["img/skins2.jpg", 2, 0],
+      "sk-18": ["img/skins2.jpg", 3, 0], "sk-19": ["img/skins2.jpg", 4, 0], "sk-20": ["img/skins2.jpg", 5, 0], "sk-21": ["img/skins2.jpg", 6, 0],
+      "sk-22": ["img/skins2.jpg", 0, 1], "sk-23": ["img/skins2.jpg", 1, 1], "sk-24": ["img/skins2.jpg", 2, 1],
+      "sk-25": ["img/skins2.jpg", 3, 1], "sk-26": ["img/skins2.jpg", 4, 1], "sk-27": ["img/skins2.jpg", 5, 1], "sk-28": ["img/skins2.jpg", 6, 1]
+    };
+
+    let currentCurrency = "MXN";
+    let currentCat = "all";
+    let cart = [];
+
+    function formatPrice(val, curr) {
+      if (curr === "MXN") return "$" + val + " MXN";
+      if (curr === "COL") return val + "K COL";
+      if (curr === "ARG") return val + "K ARG";
+      if (curr === "PEN") return val + " PEN";
+      return val;
+    }
+
+    function getFallbackSvg(p) {
+      const c = p.color || "#7c3aed";
+      return '<svg viewBox="0 0 64 64" width="46" height="46" fill="none"><path d="M27.5 6.8C30.6 5 34.4 5 37.5 6.8L52.2 15.3C55.3 17.1 57.2 20.4 57.2 24V41C57.2 44.6 55.3 47.9 52.2 49.7L37.5 58.2C34.4 60 30.6 60 27.5 58.2L12.8 49.7C9.7 47.9 7.8 44.6 7.8 41V24C7.8 20.4 9.7 17.1 12.8 15.3L27.5 6.8Z" fill="' + c + '" stroke="#fef3c7" stroke-width="2"/><rect x="24" y="24" width="16" height="16" rx="3.5" fill="#090b14" stroke="#fde68a" stroke-width="2"/></svg>';
+    }
+
+    function renderMedia(p) {
+      const item = SHEET_MAP[p.id];
+      if (item) {
+        const [file, col, row] = item;
+        const posX = (col * 16.35 + 1.1).toFixed(2);
+        const posY = row === 0 ? "11.8%" : "61.8%";
+        return '<div style="width:100%;height:100%;border-radius:16px;background-image:url(\'' + file + '\');background-size:820% 460%;background-position:' + posX + '% ' + posY + ';background-repeat:no-repeat;"></div>';
+      }
+      return getFallbackSvg(p);
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById("productsGrid");
+      const search = document.getElementById("searchInput").value.toLowerCase();
+      const sort = document.getElementById("sortSelect").value;
+
+      let filtered = PRODUCTS.filter(p => {
+        const matchCat = currentCat === "all" || p.cat === currentCat;
+        const matchSearch = p.name.toLowerCase().includes(search) || p.sub.toLowerCase().includes(search);
+        return matchCat && matchSearch;
+      });
+
+      if (sort === "price-desc") filtered.sort((a, b) => b.prices[currentCurrency] - a.prices[currentCurrency]);
+      if (sort === "price-asc") filtered.sort((a, b) => a.prices[currentCurrency] - b.prices[currentCurrency]);
+      if (sort === "name-asc") filtered.sort((a, b) => a.name.localeCompare(b.name));
+
+      document.getElementById("visibleCount").textContent = "Mostrando " + filtered.length + " artículos";
+
+      grid.innerHTML = filtered.map(p => {
+        const permTag = p.cat === "permanentes" ? '<span class="perm-badge">PERM</span>' : '';
+        return '<div class="product-card ' + (p.cat === 'robux' ? 'robux-card' : '') + '">' +
+          '<div>' +
+            '<div class="card-top"><span class="cat-tag ' + p.cat + '">' + p.cat + '</span><span style="font-size:0.7rem;color:#94a3b8;font-weight:700;">' + p.badge + '</span></div>' +
+            '<div class="item-media">' + renderMedia(p) + permTag + '</div>' +
+            '<div class="item-title">' + p.name + '</div>' +
+            '<div class="item-sub">' + p.sub + '</div>' +
+            '<div class="main-price">' + formatPrice(p.prices[currentCurrency], currentCurrency) + '</div>' +
+            '<div class="all-prices">' +
+              '<div class="price-row ' + (currentCurrency==='MXN'?'highlight':'') + '"><span>🇲🇽 MXN:</span><span>$' + p.prices.MXN + '</span></div>' +
+              '<div class="price-row ' + (currentCurrency==='COL'?'highlight':'') + '"><span>🇨🇴 COL:</span><span>' + p.prices.COL + 'K</span></div>' +
+              '<div class="price-row ' + (currentCurrency==='ARG'?'highlight':'') + '"><span>🇦🇷 ARG:</span><span>' + p.prices.ARG + 'K</span></div>' +
+              '<div class="price-row ' + (currentCurrency==='PEN'?'highlight':'') + '"><span>🇵🇪 PEN:</span><span>' + p.prices.PEN + '</span></div>' +
+            '</div>' +
+          '</div>' +
+          '<button class="add-btn" onclick="addToCart(\'' + p.id + '\')">+ Añadir al Pedido</button>' +
+        '</div>';
+      }).join("");
+    }
+
+    function updateRobuxCalc() {
+      const method = document.getElementById("calcMethod").value;
+      const amount = parseInt(document.getElementById("calcAmount").value) || 0;
+      const warn = document.getElementById("calcWarning");
+      const note = document.getElementById("calcRuleNote");
+
+      warn.style.display = "none";
+      let rateMXN = 0.15;
+
+      if (method === "gamepass") {
+        note.textContent = "Gamepass: Sin compra mínima";
+        rateMXN = 0.15;
+      } else if (method === "grupo") {
+        note.textContent = "Grupo: Compra mínima 250 Robux";
+        rateMXN = 0.145;
+        if (amount < 250) { warn.textContent = "⚠️ La modalidad Grupo requiere mínimo 250 Robux."; warn.style.display = "block"; }
+      } else if (method === "plus") {
+        note.textContent = "Plus: Compra máxima 500 Robux";
+        rateMXN = 0.16;
+        if (amount > 500) { warn.textContent = "⚠️ La modalidad Plus permite máximo 500 Robux."; warn.style.display = "block"; }
+      }
+
+      const mxn = Math.ceil(amount * rateMXN);
+      const col = Math.ceil(mxn * 0.226);
+      const arg = +(mxn * 0.088).toFixed(1);
+      const pen = Math.ceil(mxn * 0.206);
+      const prices = { MXN: mxn, COL: col, ARG: arg, PEN: pen };
+
+      document.getElementById("calcMainPrice").textContent = formatPrice(prices[currentCurrency], currentCurrency);
+      document.getElementById("calcAllPrices").textContent = "🇲🇽 $" + mxn + " | 🇨🇴 " + col + "K | 🇦🇷 " + arg + "K | 🇵🇪 " + pen + " PEN";
+      return { amount, method, prices, valid: warn.style.display === "none" && amount > 0 };
+    }
+
+    document.getElementById("calcMethod").addEventListener("change", updateRobuxCalc);
+    document.getElementById("calcAmount").addEventListener("input", updateRobuxCalc);
+    document.getElementById("calcAddBtn").addEventListener("click", () => {
+      const res = updateRobuxCalc();
+      if (!res.valid) return alert("Por favor ajusta la cantidad según las reglas de la modalidad.");
+      cart.push({ id: "custom-" + Date.now(), name: res.amount + " Robux (" + res.method.toUpperCase() + ")", prices: res.prices, qty: 1 });
+      renderCart();
+      document.getElementById("cartOverlay").classList.add("open");
+    });
+
+    function addToCart(id) {
+      const prod = PRODUCTS.find(p => p.id === id);
+      if (!prod) return;
+      const existing = cart.find(item => item.id === id);
+      if (existing) existing.qty++;
+      else cart.push({ id: prod.id, name: prod.name, prices: prod.prices, qty: 1 });
+      renderCart();
+    }
+
+    function changeQty(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById("cartItemsContainer");
+      document.getElementById("cartCount").textContent = cart.reduce((acc, i) => acc + i.qty, 0);
+
+      if (cart.length === 0) {
+        container.innerHTML = '<p style="text-align:center;color:var(--text-muted);margin-top:2rem;">Tu carrito está vacío.</p>';
+      } else {
+        container.innerHTML = cart.map((item, idx) =>
+          '<div class="cart-item">' +
+            '<div class="cart-item-info"><h4>' + item.name + '</h4><span>' + formatPrice(item.prices[currentCurrency] * item.qty, currentCurrency) + '</span></div>' +
+            '<div class="qty-controls">' +
+              '<button class="qty-btn" onclick="changeQty(' + idx + ',-1)">-</button>' +
+              '<span>' + item.qty + '</span>' +
+              '<button class="qty-btn" onclick="changeQty(' + idx + ',1)">+</button>' +
+            '</div>' +
+          '</div>'
+        ).join("");
+      }
+
+      const totals = { MXN: 0, COL: 0, ARG: 0, PEN: 0 };
+      cart.forEach(item => {
+        totals.MXN += item.prices.MXN * item.qty;
+        totals.COL += item.prices.COL * item.qty;
+        totals.ARG = +(totals.ARG + item.prices.ARG * item.qty).toFixed(1);
+        totals.PEN += item.prices.PEN * item.qty;
+      });
+
+      document.getElementById("cartTotalMain").textContent = formatPrice(totals[currentCurrency], currentCurrency);
+      document.getElementById("cartTotalEq").textContent = "Equivalencias: $" + totals.MXN + " MXN • " + totals.COL + "K COL • " + totals.ARG + "K ARG • " + totals.PEN + " PEN";
+    }
+
+    function generateTicketText() {
+      const user = document.getElementById("robloxUsername").value.trim() || "No especificado";
+      const lines = cart.map(i => "• " + i.qty + "x " + i.name + " — " + formatPrice(i.prices[currentCurrency] * i.qty, currentCurrency));
+      const totalStr = document.getElementById("cartTotalMain").textContent;
+      return "🛒 NUEVO PEDIDO — PRISMA MARKET\n👤 Usuario Roblox: " + user + "\n💰 Moneda: " + currentCurrency + "\n\n📦 Productos:\n" + lines.join("\n") + "\n\n💳 Total a pagar: " + totalStr;
+    }
+
+    document.getElementById("copyOrderBtn").addEventListener("click", () => {
+      if (cart.length === 0) return alert("Añade al menos un producto.");
+      navigator.clipboard.writeText(generateTicketText());
+      alert("✅ Ticket copiado al portapapeles. Pégalo en un ticket de Discord.");
+    });
+
+    document.getElementById("discordOrderBtn").addEventListener("click", () => {
+      if (cart.length === 0) return alert("Añade al menos un producto.");
+      navigator.clipboard.writeText(generateTicketText());
+      window.open(DISCORD_INVITE_URL, "_blank");
+    });
+
+    document.querySelectorAll(".currency-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".currency-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCurrency = btn.dataset.curr;
+        renderCatalog();
+        updateRobuxCalc();
+        renderCart();
+      });
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCat = btn.dataset.cat;
+        document.getElementById("currentCategoryTitle").textContent = btn.textContent;
+        document.getElementById("robuxCalcPanel").style.display = (currentCat === "all" || currentCat === "robux") ? "block" : "none";
+        renderCatalog();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderCatalog);
+    document.getElementById("sortSelect").addEventListener("change", renderCatalog);
+    document.getElementById("openCartBtn").addEventListener("click", () => document.getElementById("cartOverlay").classList.add("open"));
+    document.getElementById("closeCartBtn").addEventListener("click", () => document.getElementById("cartOverlay").classList.remove("open"));
+
+    renderCatalog();
+    updateRobuxCalc();
+    renderCart();
+  </script>
+</body>
+</html>
