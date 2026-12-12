@@ -467,28 +467,29 @@
     function getFallbackSvg(p) {
       const c = p.color || "#7c3aed";
       return '<svg viewBox="0 0 64 64" width="46" height="46" fill="none"><path d="M27.5 6.8C30.6 5 34.4 5 37.5 6.8L52.2 15.3C55.3 17.1 57.2 20.4 57.2 24V41C57.2 44.6 55.3 47.9 52.2 49.7L37.5 58.2C34.4 60 30.6 60 27.5 58.2L12.8 49.7C9.7 47.9 7.8 44.6 7.8 41V24C7.8 20.4 9.7 17.1 12.8 15.3L27.5 6.8Z" fill="' + c + '" stroke="#fef3c7" stroke-width="2"/><rect x="24" y="24" width="16" height="16" rx="3.5" fill="#090b14" stroke="#fde68a" stroke-width="2"/></svg>';
-    }
+      // Medidas exactas en píxeles para recuadros de 84x84 px
     const SHEET_TUNING = {
-      "pases.jpg":         { zx: 920, zy: 580, ox: 2.1, stepX: 16.05, y0: 18.5, y1: 70.5 },
-      "frutasFisicas.jpg": { zx: 920, zy: 580, ox: 2.1, stepX: 16.05, y0: 18.5, y1: 70.5 },
-      "perms.jpg":         { zx: 940, zy: 590, ox: 2.3, stepX: 15.98, y0: 18.0, y1: 70.0 },
-      "frutaspermas.jpg":  { zx: 940, zy: 590, ox: 2.3, stepX: 15.98, y0: 18.0, y1: 70.0 },
-      "skins.jpg":         { zx: 930, zy: 585, ox: 2.2, stepX: 16.02, y0: 18.2, y1: 70.2 },
-      "skins2.jpg":        { zx: 930, zy: 585, ox: 2.2, stepX: 16.02, y0: 18.2, y1: 70.2 }
+      "pases.jpg":         { w: 780, h: 480, startX: 28, stepX: 105, y0: 95,  y1: 315 },
+      "frutasFisicas.jpg": { w: 780, h: 480, startX: 28, stepX: 105, y0: 95,  y1: 315 },
+      "perms.jpg":         { w: 780, h: 480, startX: 28, stepX: 105, y0: 95,  y1: 315 },
+      "frutaspermas.jpg":  { w: 780, h: 480, startX: 28, stepX: 105, y0: 95,  y1: 315 },
+      "skins.jpg":         { w: 780, h: 480, startX: 28, stepX: 105, y0: 95,  y1: 315 },
+      "skins2.jpg":        { w: 780, h: 480, startX: 28, stepX: 105, y0: 95,  y1: 315 }
     };
 
     function renderMedia(p) {
       const item = SHEET_MAP[p.id];
       if (item) {
         const [file, col, row] = item;
-        const t = SHEET_TUNING[file] || { zx: 920, zy: 580, ox: 2.1, stepX: 16.05, y0: 18.5, y1: 70.5 };
-        const posX = (col * t.stepX + t.ox).toFixed(2);
-        const posY = row === 0 ? t.y0 : t.y1;
-        return '<div style="width:100%;height:100%;border-radius:16px;background-image:url(\'' + file + '\');background-size:' + t.zx + '% ' + t.zy + '%;background-position:' + posX + '% ' + posY + ';background-repeat:no-repeat;"></div>';
+        const t = SHEET_TUNING[file] || { w: 780, h: 480, startX: 28, stepX: 105, y0: 95, y1: 315 };
+        const posX = -(t.startX + col * t.stepX);
+        const posY = -(row === 0 ? t.y0 : t.y1);
+        return `<div style="width:100%;height:100%;border-radius:16px;background-image:url('${file}');background-size:${t.w}px ${t.h}px;background-position:${posX}px ${posY}px;background-repeat:no-repeat;"></div>`;
       }
       return getFallbackSvg(p);
     }
-    function renderCatalog() {
+      return getFallbackSvg(p);
+    }    function renderCatalog() {
       const grid = document.getElementById("productsGrid");
       const search = document.getElementById("searchInput").value.toLowerCase();
       const sort = document.getElementById("sortSelect").value;
