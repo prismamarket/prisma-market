@@ -481,14 +481,16 @@
       const item = SHEET_MAP[p.id];
       if (item) {
         const [file, col, row] = item;
-        const t = SHEET_TUNING[file] || { zx: 920, zy: 580, ox: 2.1, stepX: 16.05, y0: 18.5, y1: 70.5 };
-        const posX = (col * t.stepX + t.ox).toFixed(2);
-
-        const posY = row === 0 ? t.y0 : t.y1;
-        return '<div style="width:100%;height:100%;border-radius:16px;background-image:url(\'' + file + '\');background-size:' + t.zx + '% ' + t.zy + '%;background-position:' + posX + '% ' + posY + ';background-repeat:no-repeat;"></div>';
+        // 7 columnas (0 a 6) -> paso exacto 16.66% por columna
+        const posX = (col * 16.66).toFixed(2);
+        // Fila 0 en 22% (baja de las nubes) y Fila 1 en 73%
+       const posY = row === 0 ? 22 : 73;
+return '<div style="width:100%;height:100%;border-radius:16px;background-image:url(' + file + ');background-size:760% 420%;background-position:' + posX + '% ' + posY + '%;background-repeat:no-repeat;"></div>';
       }
       return getFallbackSvg(p);
-    }    function renderCatalog() {
+    }
+
+       function renderCatalog() {
       const grid = document.getElementById("productsGrid");
       const search = document.getElementById("searchInput").value.toLowerCase();
       const sort = document.getElementById("sortSelect").value;
